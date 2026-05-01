@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creator Tracker V8</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+ 
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ ONBOARDING SCREEN ══ -->
+<div id="onboarding-screen">
+  <div class="ob-card" id="ob-phase1">
+    <span class="ob-icon"><i class="fa-solid fa-bolt" style="color:var(--green)"></i></span>
+    <h1>Start Tracking Your Progress</h1>
+    <p>Create your first tracking system and start measuring what matters to you.</p>
+    <button class="btn btn-primary" style="padding:13px 36px;font-size:1rem;" onclick="obGetStarted()">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+
+  <div class="ob-card" id="ob-phase2" style="display:none">
+    <p class="ob-setup-title">Set up your tracking fields</p>
+    <p class="ob-setup-sub">Define what you want to track. You can always add more fields later.</p>
+    <div class="ob-fields-list" id="ob-fields-list"></div>
+    <button class="ob-add-field-btn" onclick="obAddFieldRow()"><i class="fa-solid fa-plus"></i> Add another field</button>
+    <div class="ob-actions">
+      <button class="btn btn-ghost btn-sm" onclick="obBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <button class="btn btn-primary" onclick="obFinish()">Start Tracking <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN APP ══ -->
+<div id="app-screen" style="display:none">
+<div class="app-wrap">
+
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+      <div class="logo-text">
+        <h1>Creator Tracker</h1>
+        <span id="header-subtitle">V7 · DASHBOARD</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="header-theme-btn" id="header-theme-btn" onclick="toggleTheme()" title="Toggle theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- TAB NAVIGATION -->
+  <div class="tab-nav-wrap">
+    <nav class="tab-nav">
+      <div class="tab-slider-pill" id="tab-slider-pill"></div>
+      <button class="tab-btn active" data-tab="dashboard" onclick="showTab('dashboard')">
+        <i class="fa-solid fa-table-columns"></i> Dashboard
+      </button>
+      <button class="tab-btn" data-tab="target" onclick="showTab('target')">
+        <i class="fa-solid fa-bullseye"></i> Target
+      </button>
+      <button class="tab-btn" data-tab="analytics" onclick="showTab('analytics')">
+        <i class="fa-solid fa-chart-line"></i> Analytics
+      </button>
+      <button class="tab-btn" data-tab="settings" onclick="showTab('settings')">
+        <i class="fa-solid fa-gear"></i> Settings
+      </button>
+    </nav>
+  </div>
+
+  <!-- ══ TAB: DASHBOARD ══ -->
+  <div id="tab-dashboard" class="tab-panel tab-active">
+
+    <!-- TIMER -->
+    <div class="section">
+      <div class="section-title">Timer</div>
+      <div class="timer-card">
+        <div class="timer-display" id="timer-display">00:00:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="btn-timer-start" onclick="timerStart()"><i class="fa-solid fa-play"></i> Start</button>
+          <button class="btn btn-ghost" id="btn-timer-pause" onclick="timerPause()" style="display:none"><i class="fa-solid fa-pause"></i> Pause</button>
+          <button class="btn btn-ghost" onclick="timerReset()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        </div>
+        <div class="timer-target-row">
+          <label>Add to field:</label>
+          <select id="timer-target-field">
+            <option value="">— select field —</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="timerAddToForm()"><i class="fa-solid fa-arrow-up-from-bracket"></i> Add to Form</button>
+        </div>
+        <div class="timer-status" id="timer-status">Ready to track</div>
+      </div>
+    </div>
+
+    <!-- LOG ENTRY FORM -->
+    <div class="section">
+      <div class="section-title">Log Entry</div>
+      <div class="card" id="entry-form-card">
+        <div class="edit-banner" id="edit-banner">
+          <i class="fa-solid fa-pen-to-square" style="color:var(--yellow)"></i>
+          <strong>Editing entry</strong> — modify fields and save changes
+          <button class="btn btn-ghost btn-sm" onclick="cancelEdit()" style="margin-left:auto">Cancel</button>
+        </div>
+        <div id="dynamic-form-fields"></div>
+        <div class="form-actions" style="margin-top:16px">
+          <button class="btn btn-primary" onclick="saveEntry()">
+            <span id="save-btn-label"><i class="fa-solid fa-plus"></i> Log Entry</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="section">
+      <div class="section-title">History</div>
+      <div id="entries-container"></div>
+    </div>
+
+  </div><!-- /tab-dashboard -->
+
+  <!-- == TAB: TARGET == -->
+  <div id="tab-target" class="tab-panel">
+    <div class="section">
+      <div class="section-title">Target System</div>
+  
+      <div class="card">
+        <p style="color:var(--text-muted)">
+          Target system coming soon...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB: ANALYTICS ══ -->
+  <div id="tab-analytics" class="tab-panel">
+
+    <!-- STATS -->
+    <div class="section">
+      <div class="section-title">Overview</div>
+      <div class="stats-grid" id="stats-grid"></div>
+    </div>
+
+    <!-- GRAPH -->
+    <div class="section">
+      <div class="section-title">Graph</div>
+      <div class="card">
+        <div class="graph-outer">
+          <div class="graph-field-tabs" id="graph-tabs"></div>
+          <div class="graph-controls-hint">Scroll to zoom · Drag to pan</div>
+          <div class="graph-wrap" id="graph-wrap">
+            <canvas id="graph"></canvas>
+            <div class="graph-empty" id="graph-empty">No data yet — log your first entry in Dashboard ↑</div>
+            <button class="graph-reset-btn" onclick="graphResetView()" title="Reset view"><i class="fa-solid fa-rotate"></i> Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHT -->
+    <div class="section" id="insight-section" style="display:none">
+      <div class="section-title">Insight</div>
+      <div class="insight-box">
+        <div class="insight-icon"><i class="fa-solid fa-lightbulb" style="color:var(--green)"></i></div>
+        <div id="insight-text"></div>
+      </div>
+    </div>
+
+  </div><!-- /tab-analytics -->
+
+  <!-- ══ TAB: SETTINGS ══ -->
+  <div id="tab-settings" class="tab-panel">
+
+    <!-- THEME TOGGLE -->
+    <div class="settings-row">
+      <div class="settings-row-info">
+        <div class="settings-row-label"><i class="fa-solid fa-circle-half-stroke" style="color:var(--green);margin-right:8px"></i>Appearance</div>
+        <div class="settings-row-sub">Switch between dark and light mode</div>
+      </div>
+      <label class="toggle-switch" title="Toggle light/dark mode">
+        <input type="checkbox" id="theme-toggle" onchange="toggleTheme()"/>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </label>
+    </div>
+
+    <!-- FIELD ACTIONS -->
+    <div class="settings-section-actions">
+      <span class="settings-label">Field Controls</span>
+      <button class="btn-add-field" onclick="openAddFieldModal()"><i class="fa-solid fa-plus"></i> Add Field</button>
+      <button class="btn btn-danger" onclick="confirmClearAll()"><i class="fa-solid fa-trash-can"></i> Clear All Data</button>
+    </div>
+
+    <!-- FIELDS MANAGER -->
+    <div class="section">
+      <div class="section-title">Tracking Fields</div>
+      <div class="card" style="padding:16px 18px">
+        <div class="fields-manager" id="fields-manager"></div>
+        <div style="margin-top:10px;font-size:0.67rem;color:var(--text-dim);font-family:var(--font-mono)">
+          Right-click (desktop) or long-press (mobile) a field to edit or delete it
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-settings -->
+
+</div>
+</div>
+
+<!-- CONTEXT MENU -->
+<div id="ctx-menu">
+  <div class="ctx-item" onclick="ctxEditField()"><i class="fa-solid fa-pen-to-square"></i> Edit Field</div>
+  <div class="ctx-item danger" onclick="ctxDeleteField()"><i class="fa-solid fa-trash-can"></i> Delete Field</div>
+</div>
+
+<!-- FIELD MODAL (Add / Edit) -->
+<div class="modal-overlay" id="field-modal-overlay">
+  <div class="modal">
+    <h3 id="field-modal-title">Add Tracking Field</h3>
+    <div class="modal-form">
+      <div>
+        <label>Field Name</label>
+        <input type="text" id="field-modal-name" placeholder="e.g. Words Written" maxlength="40"/>
+      </div>
+      <div>
+        <label>Field Type</label>
+        <select id="field-modal-type">
+          <option value="number">Number</option>
+          <option value="text">Text</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeFieldModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFieldModal()">Save Field</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" style="text-align:center">
+    <h3 id="modal-title">Confirm</h3>
+    <p id="modal-msg">Are you sure?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" id="modal-confirm-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- App Script -->
+<script src="app.js"></script>
+</body>
+</html>
