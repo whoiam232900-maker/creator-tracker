@@ -128,15 +128,70 @@
   <!-- == TAB: TARGET == -->
   <div id="tab-target" class="tab-panel">
     <div class="section">
-      <div class="section-title">Target System</div>
-  
-      <div class="card">
-        <p style="color:var(--text-muted)">
-          Target system coming soon...
-        </p>
-      </div>
+      
+              <!-- 1. HERO: CIRCULAR PROGRESS --> 
+        <div class="goal-hero"> 
+          <div class="goal-ring-wrap"> 
+            <svg class="goal-ring" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"> 
+              <circle class="goal-ring-track" cx="60" cy="60" r="52"/> 
+              <circle class="goal-ring-fill" cx="60" cy="60" r="52" 
+              stroke-dasharray="326.7" 
+              stroke-dashoffset="91.5" 
+              /> 
+            </svg> <div class="goal-ring-center"> 
+              <span class="goal-ring-pct">72%</span> 
+              <span class="goal-ring-label">of goal</span> 
+            </div> 
+          </div> 
+        </div> 
+        
+        <!-- 2. TARGET INFO CARD --> 
+         <div class="card goal-info-card"> 
+          <div class="goal-info-row"> 
+            <div class="goal-info-group"> 
+              <span class="goal-info-key">Target</span> 
+              <span class="goal-info-val">₹1,00,000</span> 
+            </div> 
+            <div class="goal-info-divider"></div> 
+            <div class="goal-info-group"> 
+              <span class="goal-info-key">Period</span> 
+              <span class="goal-info-val">Monthly</span> 
+            </div> 
+            <button class="goal-edit-btn" title="Edit goal"> 
+              <i class="fa-solid fa-pen-to-square"></i> 
+              <span>Edit</span> 
+            </button> 
+          </div> 
+        </div> 
+        
+        <!-- 3. SMART AI MESSAGE --> 
+         <div class="goal-ai-hint"> 
+          <i class="fa-solid fa-wand-magic-sparkles goal-ai-icon"></i> 
+          <p>This goal is long. Break it into 7-day targets to stay consistent.</p> 
+        </div> 
+        
+        <!-- 4. PROGRESS DETAILS --> 
+         <div class="card goal-progress-card"> 
+          <div class="goal-progress-header"> 
+            <span class="goal-progress-label">Progress</span> 
+            <span class="goal-progress-fraction">₹35,000 
+              <span class="goal-progress-sep">/</span> ₹1,00,000</span> 
+            </div> 
+            <div class="goal-bar-track"> 
+              <div class="goal-bar-fill" style="width:35%"></div> 
+            </div> 
+            
+            <!-- 5. FEEDBACK TEXT --> 
+             <div class="goal-feedback on-track"> 
+              <i class="fa-solid fa-circle-check"></i> 
+              <span>You're on track</span> 
+            </div> 
+          </div> 
+
+        </div> 
+      </div> 
     </div>
-  </div>
+    
 
   <!-- ══ TAB: ANALYTICS ══ -->
   <div id="tab-analytics" class="tab-panel">

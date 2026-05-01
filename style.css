@@ -624,3 +624,294 @@ body.light-mode .logo i {
   .tab-btn{padding:8px 15px;font-size:0.76rem;gap:5px}
   .settings-row{flex-direction:column;align-items:flex-start;gap:12px}
 }
+
+/* ══════════════════════════════════════
+   GOAL SYSTEM — Premium Target Tab UI
+   ══════════════════════════════════════ */
+
+/* Container */
+.goal-system {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── 1. CIRCULAR PROGRESS HERO ── */
+.goal-hero {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 4px;
+}
+
+.goal-ring-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.goal-ring {
+  width: 180px;
+  height: 180px;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.goal-ring-track {
+  fill: none;
+  stroke: var(--border2);
+  stroke-width: 6;
+}
+
+.goal-ring-fill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.9;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.goal-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.goal-ring-pct {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.goal-ring-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* ── 2. TARGET INFO CARD ── */
+.goal-info-card {
+  padding: 16px 20px;
+}
+
+.goal-info-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.goal-info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.goal-info-key {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.goal-info-val {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.goal-info-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  margin: 0 20px;
+  flex-shrink: 0;
+}
+
+.goal-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 7px 14px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--tr);
+  flex-shrink: 0;
+}
+
+.goal-edit-btn:hover {
+  color: var(--text);
+  border-color: var(--green);
+  background: var(--green-glow);
+}
+
+.goal-edit-btn i {
+  font-size: 0.7rem;
+}
+
+/* ── 3. AI HINT ── */
+.goal-ai-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--green-dim);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+}
+
+.goal-ai-icon {
+  color: var(--green-dim);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.goal-ai-hint p {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── 4. PROGRESS CARD ── */
+.goal-progress-card {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goal-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.goal-progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.goal-progress-fraction {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.goal-progress-sep {
+  color: var(--text-dim);
+  font-weight: 400;
+  margin: 0 3px;
+}
+
+/* ── 5. PROGRESS BAR ── */
+.goal-bar-track {
+  width: 100%;
+  height: 6px;
+  background: var(--border2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.goal-bar-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 999px;
+  opacity: 0.85;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── 6. FEEDBACK CHIP ── */
+.goal-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.4px;
+  align-self: flex-start;
+}
+
+.goal-feedback.on-track {
+  color: var(--green);
+}
+
+.goal-feedback.on-track i {
+  font-size: 0.65rem;
+  opacity: 0.9;
+}
+
+.goal-feedback.falling-behind {
+  color: var(--red);
+}
+
+.goal-feedback.falling-behind i {
+  font-size: 0.65rem;
+}
+
+/* ── LIGHT MODE OVERRIDES ── */
+body.light-mode .goal-ai-hint {
+  background: #f0fdf4;
+  border-color: #d1fae5;
+  border-left-color: #10b981;
+}
+
+body.light-mode .goal-ring-track {
+  stroke: #e5e7eb;
+}
+
+body.light-mode .goal-bar-track {
+  background: #e5e7eb;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .goal-ring-wrap,
+  .goal-ring {
+    width: 156px;
+    height: 156px;
+  }
+
+  .goal-ring-pct {
+    font-size: 1.7rem;
+  }
+
+  .goal-info-divider {
+    margin: 0 14px;
+  }
+
+  .goal-edit-btn span {
+    display: none;
+  }
+}
