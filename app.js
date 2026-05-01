@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+  // ===== FIX: TARGET SYSTEM VARIABLES =====
+let targetConfig = null;
+let targetProgressAnim = null;
+
 /* ══════════════════════════════════════════
    STATE
 ══════════════════════════════════════════ */
@@ -48,6 +52,20 @@ function loadTimerState() {
     updateTimerUI();
   } catch {}
 }
+
+// ===== FIX: TARGET STORAGE =====
+function saveTargetConfig() {
+  localStorage.setItem('ct_target', JSON.stringify(targetConfig));
+}
+
+function loadTargetConfig() {
+  try {
+    targetConfig = JSON.parse(localStorage.getItem('ct_target') || 'null');
+  } catch {
+    targetConfig = null;
+  }
+}
+
 function saveTimerState() {
   localStorage.setItem('ct_timer', JSON.stringify({
     seconds: timerSeconds, running: timerRunning,
@@ -123,6 +141,8 @@ function obFinish() {
   saveFields();
   showApp();
 }
+
+window.obFinish = obFinish;
 
 function checkOnboarding() {
   if (trackingFields.length === 0 && entries.length === 0) {
@@ -1173,6 +1193,7 @@ function init() {
   initGraphEvents();
   loadTimerState();
   updateTimerUI();
+  loadTargetConfig();
 
   let resizeDebounce;
   window.addEventListener('resize', () => {
