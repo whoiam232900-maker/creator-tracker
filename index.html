@@ -125,25 +125,26 @@
 
   </div><!-- /tab-dashboard -->
 
-  <!-- == TAB: TARGET == -->
-  <div id="tab-target" class="tab-panel">
-    <div class="section">
-      <div class="section-title">Target System</div>
-      <!-- FIX: REQUIRED TARGET ELEMENTS -->
-<div id="target-progress-card" style="display:none;">
-  <div id="target-progress-meta"></div>
-  <div id="target-progress-current"></div>
-  <div id="target-progress-percent"></div>
-  <div id="target-progress-fill"></div>
-  <div id="target-progress-feedback"></div>
-</div>
-      <div class="card">
-        <p style="color:var(--text-muted)">
-          Target system coming soon...
-        </p>
-      </div>
+  <!-- ══ TAB: TARGET ══ -->
+<div id="tab-target" class="tab-panel">
+
+  <div id="target-progress-card" class="card target-progress-card is-empty">
+    <div id="target-progress-meta">Set a target</div>
+    <div id="target-progress-current">0 / 0</div>
+    <div id="target-progress-percent">0%</div>
+    <div class="progress-bar">
+      <div id="target-progress-fill" style="width:0%"></div>
     </div>
+    <div id="target-progress-feedback">No target set</div>
   </div>
+
+  <div class="card">
+    <p style="color:var(--text-muted)">
+      Target system coming soon...
+    </p>
+  </div>
+
+</div>
 
   <!-- ══ TAB: ANALYTICS ══ -->
   <div id="tab-analytics" class="tab-panel">
@@ -239,6 +240,14 @@
         <select id="field-modal-type">
           <option value="number">Number</option>
           <option value="text">Text</option>
+        </select>
+      </div>
+      <div id="currency-options" style="display:none;">
+        <label>Currency</label>
+        <select id="field-currency">
+          <option value="₹">₹ (INR)</option>
+          <option value="$">$ (USD)</option>
+          <option value="€">€ (EUR)</option>
         </select>
       </div>
     </div>

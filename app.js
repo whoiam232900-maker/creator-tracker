@@ -1,4 +1,3 @@
-document.addEventListener("DOMContentLoaded", () => {
 
   // ===== FIX: TARGET SYSTEM VARIABLES =====
 let targetConfig = null;
@@ -90,7 +89,7 @@ function numFields() { return trackingFields.filter(f => f.type === 'number'); }
 /* ══════════════════════════════════════════
    ONBOARDING
 ══════════════════════════════════════════ */
-function obGetStarted() {
+window.obGetStarted = function () {
   document.getElementById('ob-phase1').style.display = 'none';
   document.getElementById('ob-phase2').style.display = '';
   obFields = [
@@ -99,6 +98,8 @@ function obGetStarted() {
   ];
   renderObFields();
 }
+
+window.obGetStarted = obGetStarted;
 
 function obBack() {
   document.getElementById('ob-phase2').style.display = 'none';
@@ -137,21 +138,33 @@ function renderObFields() {
 function obFinish() {
   const valid = obFields.filter(f => f.name.trim() !== '');
   if (valid.length === 0) { showToast('Add at least one named field', 'error'); return; }
-  trackingFields = valid.map(f => ({ id: f.id, name: f.name.trim(), type: f.type }));
-  saveFields();
-  showApp();
+trackingFields = valid.map(f => ({
+  id: f.id,
+  name: f.name.trim(),
+  type: f.type
+}));
+
+saveFields();
+
+// 🔥 force reload from storage (IMPORTANT)
+loadFromStorage();
+
+showApp();
 }
 
 window.obFinish = obFinish;
 
 function checkOnboarding() {
-  if (trackingFields.length === 0 && entries.length === 0) {
+  loadFromStorage(); // 🔥 ensure fresh data
+
+  if (!trackingFields || trackingFields.length === 0) {
     document.getElementById('onboarding-screen').style.display = 'flex';
     document.getElementById('app-screen').style.display = 'none';
   } else {
     showApp();
   }
 }
+
 
 function showApp() {
   document.getElementById('onboarding-screen').style.display = 'none';
@@ -202,7 +215,14 @@ function saveFieldModal() {
     if (f) { f.name = name; f.type = type; }
     showToast('Field updated', 'success');
   } else {
-    trackingFields.push({ id: uid(), name, type });
+    const currency = document.getElementById('field-currency')?.value || null;
+
+trackingFields.push({
+  id: uid(),
+  name,
+  type,
+  currency: type === 'number' ? currency : null
+});
     showToast('Field added', 'success');
   }
   saveFields();
@@ -216,6 +236,7 @@ function saveFieldModal() {
   renderTargetFieldSelect();
   populateTargetForm();
 }
+
 
 function closeFieldModal() {
   document.getElementById('field-modal-overlay').classList.remove('open');
@@ -239,6 +260,7 @@ function deleteField(fid) {
     }
   });
 }
+
 
 /* ══════════════════════════════════════════
    CONTEXT MENU
@@ -418,8 +440,14 @@ function animateTargetProgress(progress, barProgress) {
 }
 
 function renderTargetProgress() {
+  // 🚫 TEMP DISABLE TARGET SYSTEM
   const card = document.getElementById('target-progress-card');
-  if (!card) return;
+  if (card) card.style.display = 'none';
+
+  function renderTargetProgress() {
+  const card = document.getElementById('target-progress-card');
+  if (card) card.style.display = 'none';
+}
 
   const metaEl = document.getElementById('target-progress-meta');
   const currentEl = document.getElementById('target-progress-current');
@@ -641,7 +669,11 @@ function renderStats() {
 
   numFields().forEach(f => {
     const total = entries.reduce((s, e) => s + (e.fields && !isNaN(e.fields[f.id]) ? Number(e.fields[f.id]) : 0), 0);
-    addStat('Total ' + f.name, total % 1 === 0 ? total : total.toFixed(2), 'all sessions');
+    const formatted = f.currency
+  ? `${f.currency}${Number(total).toLocaleString('en-IN')}`
+  : (total % 1 === 0 ? total : total.toFixed(2));
+
+addStat('Total ' + f.name, formatted, 'all sessions');
   });
 }
 
@@ -894,7 +926,21 @@ function renderEntries() {
       const val = e.fields ? e.fields[f.id] : undefined;
       if (val === undefined || val === '') return '';
       const cls = f.type === 'number' ? 'num' : 'txt';
-      const disp = f.type === 'number' ? (Number(val) % 1 === 0 ? val : Number(val).toFixed(2)) : escHtml(String(val));
+      let disp;
+
+if (f.type === 'number') {
+  const num = Number(val);
+  const formatted = num % 1 === 0 ? num : num.toFixed(2);
+
+  if (f.currency) {
+    disp = `${f.currency}${Number(formatted).toLocaleString('en-IN')}`;
+  } else {
+    disp = formatted;
+  }
+} else {
+  disp = escHtml(String(val));
+}
+
       return `<div class="entry-field">
         <span class="entry-field-label">${escHtml(f.name)}</span>
         <span class="entry-field-val ${cls}">${disp}</span>
@@ -1195,23 +1241,34 @@ function init() {
   updateTimerUI();
   loadTargetConfig();
 
-  let resizeDebounce;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeDebounce);
-    resizeDebounce = setTimeout(() => {
-      renderGraph();
-      const activeTab = TABS_ORDER[currentTabIndex] || 'dashboard';
-      updateSliderPill(activeTab);
-    }, 150);
-  });
+const typeSelect = document.getElementById('field-modal-type');
+const currencyBox = document.getElementById('currency-options');
+
+  if (typeSelect && currencyBox) {
+    typeSelect.addEventListener('change', () => {
+      currencyBox.style.display = typeSelect.value === 'number' ? 'block' : 'none';
+    });
+  }
 }
 
 init();
+
+// ✅ RESIZE HANDLER (correct place)
+let resizeDebounce;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeDebounce);
+  resizeDebounce = setTimeout(() => {
+    renderGraph();
+    const activeTab = TABS_ORDER[currentTabIndex] || 'dashboard';
+    updateSliderPill(activeTab);
+  }, 150);
+});
 
 /* ══════════════════════════════════════════
    EXPOSE FUNCTIONS TO GLOBAL SCOPE
    (required for inline onclick handlers in HTML)
 ══════════════════════════════════════════ */
+window.obGetStarted       = obGetStarted;
 window.obGetStarted       = obGetStarted;
 window.obAddFieldRow      = obAddFieldRow;
 window.obBack             = obBack;
@@ -1236,4 +1293,3 @@ window.graphResetView     = graphResetView;
 window.editEntry          = editEntry;
 window.deleteEntry        = deleteEntry;
 
-}); // end DOMContentLoaded

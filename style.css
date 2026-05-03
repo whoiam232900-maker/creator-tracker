@@ -36,6 +36,7 @@
   --space-md:16px;
   --space-lg:24px;
   --space-xl:32px;
+}
 
   h1, h2, h3,
 .logo-text h1,
@@ -43,7 +44,6 @@
 .btn,
 .tab-btn {
   font-family: var(--font-heading);
-}
 }
 
 html{scroll-behavior:smooth}
