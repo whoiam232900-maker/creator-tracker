@@ -173,8 +173,15 @@ function checkOnboarding() {
   loadFromStorage(); // 🔥 ensure fresh data
 
   if (!trackingFields || trackingFields.length === 0) {
-    document.getElementById('onboarding-screen').style.display = 'flex';
-    document.getElementById('app-screen').style.display = 'none';
+    // Show onboarding
+document.getElementById('onboarding-screen').style.display = 'flex';
+document.getElementById('app-screen').style.display = 'none';
+
+// 🔥 RESET ALL ONBOARDING STATES
+document.getElementById('ob-phase1').style.display = 'block';
+document.getElementById('ob-phase2').style.display = 'none';
+document.getElementById('ob-ai-step1').style.display = 'none';
+document.getElementById('ob-ai-step2').style.display = 'none';
   } else {
     showApp();
   }
@@ -1358,3 +1365,61 @@ window.graphResetView     = graphResetView;
 window.editEntry          = editEntry;
 window.deleteEntry        = deleteEntry;
 
+function aiObStart() {
+  document.getElementById('ob-phase1').style.display = 'none';
+  document.getElementById('ob-ai-step1').style.display = 'block';
+}
+
+function aiObBackToPhase1() {
+  document.getElementById('ob-ai-step1').style.display = 'none';
+  document.getElementById('ob-phase1').style.display = 'block';
+}
+
+function aiObSelectType(type) {
+  window.aiType = type;
+
+  document.getElementById('ob-ai-step1').style.display = 'none';
+  document.getElementById('ob-ai-step2').style.display = 'block';
+}
+
+function aiObBackToStep1() {
+  document.getElementById('ob-ai-step2').style.display = 'none';
+  document.getElementById('ob-ai-step1').style.display = 'block';
+}
+
+function aiObFinish() {
+  let fields = [];
+
+  if (window.aiType === 'student') {
+    fields = [
+      { id: uid(), name: 'Study Hours', type: 'number', currency: null },
+      { id: uid(), name: 'Subject', type: 'text', currency: null }
+    ];
+  }
+
+  if (window.aiType === 'freelancer') {
+    fields = [
+      { id: uid(), name: 'Hours', type: 'number', currency: null },
+      { id: uid(), name: 'Earnings', type: 'number', currency: '₹' }
+    ];
+  }
+
+  if (window.aiType === 'business') {
+    fields = [
+      { id: uid(), name: 'Revenue', type: 'number', currency: '₹' },
+      { id: uid(), name: 'Orders', type: 'number', currency: null }
+    ];
+  }
+
+  trackingFields = fields;
+
+  saveFields();
+  loadFromStorage();
+  showApp();
+}
+
+window.aiObStart = aiObStart;
+window.aiObBackToPhase1 = aiObBackToPhase1;
+window.aiObSelectType = aiObSelectType;
+window.aiObBackToStep1 = aiObBackToStep1;
+window.aiObFinish = aiObFinish;

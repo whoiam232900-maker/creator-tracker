@@ -661,3 +661,237 @@ body.light-mode #field-currency {
   border-color: #a3e635;
   color: #0f172a;
 }
+
+/* ════════════════════════════════════════════
+   AI ONBOARDING SYSTEM
+════════════════════════════════════════════ */
+
+/* ── Choice row on ob-phase1 ── */
+.ob-choice-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ob-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all var(--tr);
+  flex: 1;
+  min-width: 130px;
+  max-width: 200px;
+}
+.ob-choice-btn i  { font-size: 1.4rem; }
+.ob-choice-btn span { font-size: 0.92rem; font-weight: 700; font-family: var(--font-heading); }
+.ob-choice-btn small {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+/* AI button — highlighted */
+.ob-choice-ai {
+  border-color: var(--green-glow2);
+  background: var(--green-glow);
+  color: var(--green);
+}
+.ob-choice-ai i { color: var(--green); }
+.ob-choice-ai:hover {
+  background: var(--green-glow2);
+  border-color: var(--green);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--green-glow);
+}
+/* Manual button — subtle */
+.ob-choice-manual:hover {
+  background: var(--card);
+  border-color: var(--border);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px #0004;
+}
+
+/* ── Type selection grid (Step 1) ── */
+.ob-ai-type-grid {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 4px 0 6px;
+}
+.ob-ai-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 16px 14px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border2);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s ease;
+  flex: 1;
+  min-width: 110px;
+  max-width: 150px;
+  color: var(--text);
+}
+.ob-ai-type-card:hover {
+  border-color: var(--green-glow2);
+  background: var(--green-glow);
+  transform: translateY(-2px);
+}
+.ob-ai-type-card.selected {
+  border-color: var(--green);
+  background: var(--green-glow);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+.ob-ai-type-icon { font-size: 1.8rem; line-height: 1.2; }
+.ob-ai-type-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--text);
+}
+.ob-ai-type-desc {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── Questions card (Step 2) ── */
+.ob-ai-q-card {
+  max-width: 560px;   /* slightly wider to fit pill buttons */
+  text-align: left;
+}
+.ob-ai-step2-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.ob-ai-badge {
+  display: inline-block;
+  background: var(--green-glow);
+  border: 1px solid var(--green-glow2);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--green);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* ── Question groups ── */
+.ob-question-group { margin-bottom: 16px; }
+.ob-question-label {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+.ob-answer-options {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ob-answer-btn {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.ob-answer-btn:hover {
+  border-color: var(--green-glow2);
+  color: var(--text);
+  background: var(--green-glow);
+}
+.ob-answer-btn.selected {
+  border-color: var(--green);
+  background: var(--green-glow2);
+  color: var(--green);
+  box-shadow: 0 0 0 2px var(--green-glow);
+}
+
+/* ── Live field preview ── */
+.ob-ai-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  margin-top: 18px;
+  animation: fadeUp 0.2s ease;
+}
+.ob-ai-preview-label {
+  font-size: 0.63rem;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 9px;
+}
+.ob-ai-preview-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ob-ai-preview-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+.ob-ai-preview-currency {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--yellow);
+  background: #f4c43018;
+  border-radius: 4px;
+  padding: 1px 5px;
+  border: 1px solid #f4c43025;
+}
+
+/* ── Light mode overrides ── */
+body.light-mode .ob-choice-btn     { background: #f8fafc; }
+body.light-mode .ob-choice-ai      { background: #f0fdf4; color: #15803d; }
+body.light-mode .ob-ai-type-card   { background: #f8fafc; }
+body.light-mode .ob-answer-btn     { background: #f1f5f9; color: #475569; }
+body.light-mode .ob-ai-preview     { background: #f8fafc; }
+body.light-mode .ob-ai-preview-chip { background: #fff; }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .ob-choice-row  { flex-direction: column; align-items: stretch; }
+  .ob-choice-btn  { max-width: 100%; }
+  .ob-ai-type-grid { gap: 8px; }
+  .ob-ai-type-card { min-width: 90px; padding: 12px 8px; }
+  .ob-ai-q-card   { padding: 32px 22px; }
+}
+
+#onboarding-screen {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}

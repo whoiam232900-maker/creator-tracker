@@ -18,23 +18,70 @@
 
 <!-- ══ ONBOARDING SCREEN ══ -->
 <div id="onboarding-screen">
+
+  <!-- PHASE 1 -->
   <div class="ob-card" id="ob-phase1">
-    <span class="ob-icon"><i class="fa-solid fa-bolt" style="color:var(--green)"></i></span>
-    <h1>Start Tracking Your Progress</h1>
-    <p>Create your first tracking system and start measuring what matters to you.</p>
-    <button class="btn btn-primary" style="padding:13px 36px;font-size:1rem;" onclick="obGetStarted()">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+
+    <span class="ob-icon">
+      <i class="fa-solid fa-bolt" style="color:var(--green)"></i>
+    </span>
+
+    <h1>Welcome to Creator Tracker</h1>
+    <p>Set up your system in seconds</p>
+
+    <!-- AI vs Manual -->
+    <div class="ob-choice-row">
+      <button class="ob-choice-btn ob-choice-ai" onclick="aiObStart()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>Build with AI</span>
+        <small>Smart setup in 3 steps</small>
+      </button>
+
+      <button class="ob-choice-btn ob-choice-manual" onclick="obGetStarted()">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Build Manually</span>
+        <small>Define fields yourself</small>
+      </button>
+    </div>
+
   </div>
 
+  <!-- PHASE 2 -->
   <div class="ob-card" id="ob-phase2" style="display:none">
     <p class="ob-setup-title">Set up your tracking fields</p>
-    <p class="ob-setup-sub">Define what you want to track. You can always add more fields later.</p>
+    <p class="ob-setup-sub">Define what you want to track.</p>
+
     <div class="ob-fields-list" id="ob-fields-list"></div>
-    <button class="ob-add-field-btn" onclick="obAddFieldRow()"><i class="fa-solid fa-plus"></i> Add another field</button>
+
+    <button class="ob-add-field-btn" onclick="obAddFieldRow()">
+      <i class="fa-solid fa-plus"></i> Add another field
+    </button>
+
     <div class="ob-actions">
-      <button class="btn btn-ghost btn-sm" onclick="obBack()"><i class="fa-solid fa-arrow-left"></i> Back</button>
-      <button class="btn btn-primary" onclick="obFinish()">Start Tracking <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="btn btn-ghost btn-sm" onclick="obBack()">Back</button>
+      <button class="btn btn-primary" onclick="obFinish()">Start Tracking</button>
     </div>
   </div>
+
+  <!-- AI STEP 1 -->
+  <div class="ob-card" id="ob-ai-step1" style="display:none">
+    <h1>Who are you?</h1>
+
+    <button onclick="aiObSelectType('student')">Student</button>
+    <button onclick="aiObSelectType('freelancer')">Freelancer</button>
+    <button onclick="aiObSelectType('business')">Business</button>
+
+    <button onclick="aiObBackToPhase1()">Back</button>
+  </div>
+
+  <!-- AI STEP 2 -->
+  <div class="ob-card" id="ob-ai-step2" style="display:none">
+    <h1>AI Setup</h1>
+
+    <button onclick="aiObBackToStep1()">Back</button>
+    <button onclick="aiObFinish()">Finish</button>
+  </div>
+
 </div>
 
 <!-- ══ MAIN APP ══ -->
