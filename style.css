@@ -39,7 +39,7 @@
 }
 
   h1, h2, h3,
-.logo-text h1,
+.logo-text h1,s
 .ob-card h1,
 .btn,
 .tab-btn {
@@ -623,4 +623,41 @@ body.light-mode .logo i {
   .ob-card{padding:32px 22px}
   .tab-btn{padding:8px 15px;font-size:0.76rem;gap:5px}
   .settings-row{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+/* ── CURRENCY OPTIONS — smooth show/hide ── */
+#currency-options {
+  transition: opacity 0.18s ease;
+}
+
+/* Currency "optional" hint badge inside modal label */
+#currency-options label span {
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+}
+
+/* Currency select — match the modal-form select style with a subtle tint */
+#field-currency {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  outline: none;
+  width: 100%;
+  transition: all var(--tr);
+  cursor: pointer;
+}
+#field-currency:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-glow);
+}
+
+/* Light mode override for currency select */
+body.light-mode #field-currency {
+  background: #cacaca;
+  border-color: #a3e635;
+  color: #0f172a;
 }

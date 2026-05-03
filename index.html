@@ -242,9 +242,12 @@
           <option value="text">Text</option>
         </select>
       </div>
+<!-- CHANGE: display:none by default — JS controls visibility based on type -->
+      <!-- CHANGE: Added "None" option so currency is optional -->
       <div id="currency-options" style="display:none;">
-        <label>Currency</label>
+        <label>Currency <span style="color:var(--text-dim);font-size:0.65rem;">(optional)</span></label>
         <select id="field-currency">
+          <option value="">None</option>
           <option value="₹">₹ (INR)</option>
           <option value="$">$ (USD)</option>
           <option value="€">€ (EUR)</option>

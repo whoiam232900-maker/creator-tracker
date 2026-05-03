@@ -27,6 +27,22 @@ let ctxFieldId = null;
 let obFields = [];
 
 /* ══════════════════════════════════════════
+   CURRENCY UTILITY — SINGLE SOURCE OF TRUTH
+   formatNumberWithCurrency(value, currency)
+══════════════════════════════════════════ */
+function formatNumberWithCurrency(value, currency) {
+  const num = parseFloat(value);
+  if (isNaN(num)) return '0';
+
+  const formatted = num.toLocaleString('en-IN', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  });
+
+  return currency ? `${currency} ${formatted}` : formatted;
+}
+
+/* ══════════════════════════════════════════
    STORAGE
 ══════════════════════════════════════════ */
 function loadFromStorage() {
@@ -89,7 +105,7 @@ function numFields() { return trackingFields.filter(f => f.type === 'number'); }
 /* ══════════════════════════════════════════
    ONBOARDING
 ══════════════════════════════════════════ */
-window.obGetStarted = function () {
+function obGetStarted() {
   document.getElementById('ob-phase1').style.display = 'none';
   document.getElementById('ob-phase2').style.display = '';
   obFields = [
@@ -198,6 +214,15 @@ function openEditFieldModal(fid) {
   document.getElementById('field-modal-title').textContent = 'Edit Field';
   document.getElementById('field-modal-name').value = f.name;
   document.getElementById('field-modal-type').value = f.type;
+  const isNumber = f.type === 'number';
+  const currencyBox = document.getElementById('currency-options');
+  currencyBox.style.display = isNumber ? 'block' : 'none';
+ 
+if (isNumber) { 
+    // FIX: Use '' (None) as fallback — don't force '₹' when currency was never set
+    document.getElementById('field-currency').value = f.currency || '';
+  }
+
   document.getElementById('field-modal-name').dataset.editId = fid;
   document.getElementById('field-modal-overlay').classList.add('open');
   setTimeout(() => document.getElementById('field-modal-name').focus(), 100);
@@ -209,18 +234,26 @@ function saveFieldModal() {
   const editId = document.getElementById('field-modal-name').dataset.editId;
   if (!name) { showToast('Field name cannot be empty', 'error'); return; }
 
+    // Only read currency for number fields; text fields always get null
+  const currency = type === 'number'
+    ? (document.getElementById('field-currency')?.value || '')
+    : null;
+
   if (editId) {
+    // FIX: Now saves name, type AND currency on edit
     const f = trackingFields.find(x => x.id === editId);
-    if (f) { f.name = name; f.type = type; }
+    if (f) {
+      f.name     = name;
+      f.type     = type;
+      f.currency = currency; // ← was missing before
+    }
     showToast('Field updated', 'success');
   } else {
-    const currency = document.getElementById('field-currency')?.value || null;
-
-trackingFields.push({
+  trackingFields.push({
   id: uid(),
   name,
   type,
-  currency: type === 'number' ? currency : null
+  currency: currency
 });
     showToast('Field added', 'success');
   }
@@ -443,11 +476,6 @@ function renderTargetProgress() {
   const card = document.getElementById('target-progress-card');
   if (card) card.style.display = 'none';
 
-  function renderTargetProgress() {
-  const card = document.getElementById('target-progress-card');
-  if (card) card.style.display = 'none';
-}
-
   const metaEl = document.getElementById('target-progress-meta');
   const currentEl = document.getElementById('target-progress-current');
   const feedbackEl = document.getElementById('target-progress-feedback');
@@ -654,25 +682,34 @@ function renderStats() {
   const grid = document.getElementById('stats-grid');
   grid.innerHTML = '';
 
-  const addStat = (label, value, sub) => {
+  const addStat = (label, rawValue, sub, currency = '') => {
     const card = document.createElement('div');
     card.className = 'stat-card';
-    const displayVal = String(value);
-    card.innerHTML = `<div class="stat-label">${escHtml(label)}</div>
-      <div class="stat-value" data-raw-value="${escHtml(displayVal)}">${escHtml(displayVal)}</div>
-      <div class="stat-sub">${escHtml(sub)}</div>`;
+
+    const displayVal = formatNumberWithCurrency(rawValue, currency);
+
+    card.innerHTML = `
+      <div class="stat-label">${escHtml(label)}</div>
+      <div class="stat-value"
+           data-raw-value="${rawValue}"
+           data-currency="${currency}">
+           ${displayVal}
+      </div>
+      <div class="stat-sub">${escHtml(sub)}</div>
+    `;
+
     grid.appendChild(card);
   };
 
   addStat('Sessions', entries.length, 'logged entries');
 
   numFields().forEach(f => {
-    const total = entries.reduce((s, e) => s + (e.fields && !isNaN(e.fields[f.id]) ? Number(e.fields[f.id]) : 0), 0);
-    const formatted = f.currency
-  ? `${f.currency}${Number(total).toLocaleString('en-IN')}`
-  : (total % 1 === 0 ? total : total.toFixed(2));
+    const total = entries.reduce(
+      (s, e) => s + (e.fields && !isNaN(e.fields[f.id]) ? Number(e.fields[f.id]) : 0),
+      0
+    );
 
-addStat('Total ' + f.name, formatted, 'all sessions');
+    addStat('Total ' + f.name, total, 'all sessions', f.currency || '');
   });
 }
 
@@ -726,7 +763,9 @@ function renderGraph(progress = 1) {
   canvas.width  = W * devicePixelRatio;
   canvas.height = H * devicePixelRatio;
   ctx.scale(devicePixelRatio, devicePixelRatio);
-
+  
+  const fieldObj = trackingFields.find(f => f.id === graphField);
+  const currency = fieldObj?.currency || '';
   const vals   = sorted.map(e => Number(e.fields[graphField]));
   const maxVal = Math.max(...vals, 1);
   const pad    = { top:18, bottom:32, left:16, right:16 };
@@ -899,6 +938,10 @@ function renderInsight() {
   const diff = last - prev;
   const name = f.name;
 
+  // Use formatNumberWithCurrency for all displayed values
+  const fmtLast = formatNumberWithCurrency(last, f.currency || '');
+  const fmtDiff = formatNumberWithCurrency(Math.abs(diff), f.currency || '');
+
   let msg = '';
   if (diff > 0) msg = `Your latest ${name} was ${last % 1 === 0 ? last : last.toFixed(2)}, up ${diff % 1 === 0 ? diff : diff.toFixed(2)} from the previous session. Great work! 🚀`;
   else if (diff < 0) msg = `Your latest ${name} was ${last % 1 === 0 ? last : last.toFixed(2)}, down ${Math.abs(diff) % 1 === 0 ? Math.abs(diff) : Math.abs(diff).toFixed(2)} from last time. Push a little harder next session.`;
@@ -914,8 +957,10 @@ function renderEntries() {
     container.innerHTML = `<div class="empty-state"><div class="empty-icon"><i class="fa-regular fa-folder-open" style="font-size:2.2rem;opacity:0.35;color:var(--text-muted)"></i></div><div>No entries yet — log your first session above.</div></div>`;
     return;
   }
-  const sorted = entries.map((e, i) => ({ ...e, _idx: i })).sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = entries.map((e, i) => ({ ...e, _idx: i }))
+                        .sort((a, b) => b.date.localeCompare(a.date));
   container.innerHTML = '';
+
   sorted.forEach(e => {
     const idx  = e._idx;
     const card = document.createElement('div');
@@ -925,20 +970,13 @@ function renderEntries() {
       const val = e.fields ? e.fields[f.id] : undefined;
       if (val === undefined || val === '') return '';
       const cls = f.type === 'number' ? 'num' : 'txt';
-      let disp;
 
-if (f.type === 'number') {
-  const num = Number(val);
-  const formatted = num % 1 === 0 ? num : num.toFixed(2);
+    // FIX: Single unified call — handles currency presence/absence + decimals
+    const disp = f.type === 'number'
+     ? formatNumberWithCurrency(val, f.currency || '')
+     : escHtml(String(val));
 
-  if (f.currency) {
-    disp = `${f.currency}${Number(formatted).toLocaleString('en-IN')}`;
-  } else {
-    disp = formatted;
-  }
-} else {
-  disp = escHtml(String(val));
-}
+     // value is deleted here
 
       return `<div class="entry-field">
         <span class="entry-field-label">${escHtml(f.name)}</span>
@@ -1154,30 +1192,47 @@ function showTab(tabId) {
 /* ══════════════════════════════════════════
    COUNTER ANIMATION
 ══════════════════════════════════════════ */
-function animateCounter(el, target, duration) {
+function animateCounter(el, target, currency, duration) {
   const numTarget = parseFloat(target);
-  if (isNaN(numTarget) || numTarget === 0) { el.textContent = target; return; }
-  const isFloat = String(target).includes('.');
+
+  if (!numTarget || numTarget === 0) {
+    el.textContent = formatNumberWithCurrency(numTarget, currency);
+    return;
+  }
+
   const startTime = performance.now();
 
   function step(now) {
-    const elapsed  = now - startTime;
+    const elapsed = now - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    // Ease-out cubic
-    const eased    = 1 - Math.pow(1 - progress, 3);
-    const current  = eased * numTarget;
-    el.textContent = isFloat ? current.toFixed(2) : String(Math.floor(current));
-    if (progress < 1) requestAnimationFrame(step);
-    else el.textContent = isFloat ? Number(target).toFixed(2) : String(target);
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    const current = eased * numTarget;
+
+    if (progress < 1) {
+      // ✅ DURING animation → NO decimals
+      const cleanValue = Math.floor(current);
+      el.textContent = formatNumberWithCurrency(cleanValue, currency);
+    } else {
+      // ✅ FINAL → WITH decimals
+      el.textContent = formatNumberWithCurrency(numTarget, currency);
+    }
+
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    }
   }
+
   requestAnimationFrame(step);
 }
 
 function animateStats() {
   document.querySelectorAll('.stat-value').forEach((el, i) => {
-    const raw = el.dataset.rawValue;
+    const raw      = el.dataset.rawValue;
+    const currency = el.dataset.currency || '';
     if (raw === undefined) return;
-    setTimeout(() => animateCounter(el, raw, 900), i * 120);
+    const num = parseFloat(raw);
+    setTimeout(() => animateCounter(el, isNaN(num) ? 0 : num, currency, 900), i * 120);
   });
 }
 
@@ -1240,13 +1295,19 @@ function init() {
   updateTimerUI();
   loadTargetConfig();
 
-const typeSelect = document.getElementById('field-modal-type');
-const currencyBox = document.getElementById('currency-options');
+// FIX: Wire up type→currency visibility with correct initial state
+  const typeSelect  = document.getElementById('field-modal-type');
+  const currencyBox = document.getElementById('currency-options');
 
   if (typeSelect && currencyBox) {
     typeSelect.addEventListener('change', () => {
       currencyBox.style.display = typeSelect.value === 'number' ? 'block' : 'none';
+      if (typeSelect.value !== 'number') {
+        document.getElementById('field-currency').value = '';
+      }
     });
+    // Set correct initial state (modal starts hidden, but set for when it opens)
+    currencyBox.style.display = typeSelect.value === 'number' ? 'block' : 'none';
   }
 }
 
