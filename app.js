@@ -688,15 +688,17 @@ function renderStats() {
 
     const displayVal = formatNumberWithCurrency(rawValue, currency);
 
-    card.innerHTML = `
-      <div class="stat-label">${escHtml(label)}</div>
-      <div class="stat-value"
-           data-raw-value="${rawValue}"
-           data-currency="${currency}">
-           ${displayVal}
-      </div>
-      <div class="stat-sub">${escHtml(sub)}</div>
-    `;
+card.innerHTML = `
+  <div class="stat-label">${label}</div>
+
+  <div class="stat-value"
+       data-raw-value="${rawValue}"
+       data-currency="${currency}">
+       ${currency ? currency + ' 0' : '0'}
+  </div>
+
+  <div class="stat-sub">${sub}</div>
+`;
 
     grid.appendChild(card);
   };
@@ -1227,12 +1229,16 @@ function animateCounter(el, target, currency, duration) {
 }
 
 function animateStats() {
-  document.querySelectorAll('.stat-value').forEach((el, i) => {
-    const raw      = el.dataset.rawValue;
+  const els = document.querySelectorAll('.stat-value');
+
+  els.forEach((el, i) => {
+    const target = parseFloat(el.dataset.rawValue || '0');
     const currency = el.dataset.currency || '';
-    if (raw === undefined) return;
-    const num = parseFloat(raw);
-    setTimeout(() => animateCounter(el, isNaN(num) ? 0 : num, currency, 900), i * 120);
+
+    // ✅ start immediately (no delay glitch)
+    requestAnimationFrame(() => {
+      animateCounter(el, target, currency, 900);
+    });
   });
 }
 
