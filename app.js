@@ -99,7 +99,6 @@ window.obGetStarted = function () {
   renderObFields();
 }
 
-window.obGetStarted = obGetStarted;
 
 function obBack() {
   document.getElementById('ob-phase2').style.display = 'none';
@@ -1268,7 +1267,6 @@ window.addEventListener('resize', () => {
    EXPOSE FUNCTIONS TO GLOBAL SCOPE
    (required for inline onclick handlers in HTML)
 ══════════════════════════════════════════ */
-window.obGetStarted       = obGetStarted;
 window.obGetStarted       = obGetStarted;
 window.obAddFieldRow      = obAddFieldRow;
 window.obBack             = obBack;
